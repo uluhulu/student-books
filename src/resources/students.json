@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Иван Петров",
+    "books": [
+      {"title": "Clean Code", "author": "Robert Martin", "pages": 464, "year": 2008},
+      {"title": "Effective Java", "author": "Joshua Bloch", "pages": 416, "year": 2018},
+      {"title": "Java Concurrency in Practice", "author": "Brian Goetz", "pages": 424, "year": 2006},
+      {"title": "Thinking in Java", "author": "Bruce Eckel", "pages": 1168, "year": 1998},
+      {"title": "Head First Java", "author": "Kathy Sierra", "pages": 720, "year": 2005}
+    ]
+  },
+  {
+    "name": "Мария Иванова",
+    "books": [
+      {"title": "Clean Code", "author": "Robert Martin", "pages": 464, "year": 2008},
+      {"title": "Refactoring", "author": "Martin Fowler", "pages": 448, "year": 2018},
+      {"title": "Design Patterns", "author": "Erich Gamma", "pages": 395, "year": 1994},
+      {"title": "Modern Java in Action", "author": "Raoul-Gabriel Urma", "pages": 592, "year": 2018},
+      {"title": "The Pragmatic Programmer", "author": "Andrew Hunt", "pages": 352, "year": 1999}
+    ]
+  },
+  {
+    "name": "Алексей Смирнов",
+    "books": [
+      {"title": "Effective Java", "author": "Joshua Bloch", "pages": 416, "year": 2018},
+      {"title": "Spring in Action", "author": "Craig Walls", "pages": 520, "year": 2022},
+      {"title": "Java: The Complete Reference", "author": "Herbert Schildt", "pages": 1248, "year": 2021},
+      {"title": "Algorithms", "author": "Robert Sedgewick", "pages": 976, "year": 2011},
+      {"title": "Code Complete", "author": "Steve McConnell", "pages": 960, "year": 2004}
+    ]
+  }
+]
