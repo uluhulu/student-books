@@ -1,24 +1,24 @@
 package ru.aston.hometask;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-public class Student {
-    private String name;
-    private List<Book> books = new ArrayList<>();
+public record Student(String name, List<Book> books) {
 
-    public Student() { }   // нужен Jackson
+    public static final int MIN_BOOKS = 5;
 
-    public Student(String name, List<Book> books) {
-        this.name = name;
-        this.books = books;
+    public Student {
+        Objects.requireNonNull(name, "name не может быть null");
+        if (name.isBlank()) {
+            throw new IllegalArgumentException("name не может быть пустым");
+        }
+        Objects.requireNonNull(books, "books не может быть null");
+        if (books.size() < MIN_BOOKS) {
+            throw new IllegalArgumentException(
+                    "У студента " + name + " должно быть минимум " + MIN_BOOKS + " книг, а не " + books.size());
+        }
+        books = List.copyOf(books);   // защитная копия, список неизменяемый
     }
-
-    public String getName() { return name; }
-    public List<Book> getBooks() { return books; }
-
-    public void setName(String name) { this.name = name; }
-    public void setBooks(List<Book> books) { this.books = books; }
 
     @Override
     public String toString() {

@@ -1,54 +1,42 @@
 package ru.aston.hometask;
 
+import java.util.Comparator;
 import java.util.Objects;
 
-public class Book implements Comparable<Book> {
-    private String title;
-    private String author;
-    private int pages;
-    private int year;
+public record Book(String title, String author, int pages, int year) implements Comparable<Book> {
 
-    public Book() { }   
+    // сначала страницы, затем остальные поля: compareTo == 0 только если книги равны по equals
+    private static final Comparator<Book> NATURAL_ORDER = Comparator
+            .comparingInt(Book::pages)
+            .thenComparing(Book::title)
+            .thenComparing(Book::author)
+            .thenComparingInt(Book::year);
 
-    public Book(String title, String author, int pages, int year) {
-        this.title = title;
-        this.author = author;
-        this.pages = pages;
-        this.year = year;
+    public Book {
+        requireText(title, "title");
+        requireText(author, "author");
+        if (pages <= 0) {
+            throw new IllegalArgumentException("pages должно быть больше 0: " + pages);
+        }
+        if (year <= 0) {
+            throw new IllegalArgumentException("year должен быть больше 0: " + year);
+        }
     }
-
-    public String getTitle() { return title; }
-    public String getAuthor() { return author; }
-    public int getPages() { return pages; }
-    public int getYear() { return year; }
-
-    public void setTitle(String title) { this.title = title; }
-    public void setAuthor(String author) { this.author = author; }
-    public void setPages(int pages) { this.pages = pages; }
-    public void setYear(int year) { this.year = year; }
 
     @Override
     public int compareTo(Book other) {
-        return Integer.compare(this.pages, other.pages);
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Book book)) return false;
-        return pages == book.pages
-                && year == book.year
-                && Objects.equals(title, book.title)
-                && Objects.equals(author, book.author);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(title, author, pages, year);
+        return NATURAL_ORDER.compare(this, other);
     }
 
     @Override
     public String toString() {
         return "Book{" + title + ", " + author + ", " + pages + " стр., " + year + "}";
+    }
+
+    private static void requireText(String value, String field) {
+        Objects.requireNonNull(value, field + " не может быть null");
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(field + " не может быть пустым");
+        }
     }
 }
